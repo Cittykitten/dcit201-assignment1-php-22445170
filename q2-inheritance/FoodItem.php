@@ -39,8 +39,4 @@ class FoodItem extends Product
         return sprintf('%s | Expires: %s', $this->getSummary(), $this->expiryDate);
     }
 
-    public function getSku(): string 
-    { 
-        return 'OVERRIDE'; 
-    }
 }
