@@ -1,9 +1,18 @@
+# DCIT 201 Assignment - PHP OOP
+
 ## Q1: Encapsulation (`private` vs `readonly`)
 
-### Difference between `private` and `readonly`
-- **`private`** controls **visibility / access scope**: only code inside the class can read or write the property. External code (and subclasses) cannot access it directly.
-- **`readonly`** controls **mutability (write-once behavior)**: once a typed property is initialized (typically in the constructor), it cannot be reassigned—even from inside the class. It does **not** by itself hide the property from outside readers (`public readonly` can still be read externally).
+### `private` vs `readonly`
+`private` is about who is allowed to touch a property: only code inside that class can read or change it. `readonly` is about whether it can be changed again once it's set. Even inside the class, you can't overwrite a `readonly` property after initialization. Having `readonly` doesn't hide something on its own either (`public readonly` can still be read from outside).
 
-### Why `$studentId` is `public readonly` while `$scores` is `private`
-- **`public readonly string $studentId`**: A student ID is safe to read publicly as an identifier, and once validated in the constructor it should never be mutated after creation.
-- **`private array $scores`**: Scores are internal state that must be guarded by invariants (valid `AAAA 999` course code format, `0–100` range, no duplicate entries) and read through controlled methods like `getScore()`, `getCourseCount()`, `getAverage()`, and `getGrade()`.
+### Why `$studentId` is `public readonly` and `$scores` is `private`
+A student ID doesn't really need to be secret to read, it just shouldn't be changed after the record is made, so `public readonly` fits. Scores are different because people shouldn't just dump whatever into the array directly; they need to go through `addScore()` so the course code format, score range, and duplicates get checked first.
+
+## Question 2: Inheritance
+
+### Why `SmartPhone` can use `$this->name` and not `$this->sku`
+`$name` is `protected` on `Product`, so child classes like `ElectronicItem`, `SmartPhone`, and `FoodItem` can use it. `$sku` is `private` on `Product`, so only `Product` can touch it directly; subclasses have to call `getSku()`.
+
+### Trying to override `final public function getSku()` in `FoodItem`
+```text
+Fatal error: Cannot override final method Product::getSku() in .../q2-inheritance/FoodItem.php
