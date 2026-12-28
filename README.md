@@ -1,4 +1,7 @@
 # DCIT 201 Assignment - PHP OOP
+Name: Emmanuella Esinam Tegah
+Student ID: 22445170
+Question 4: Abstraction
 
 ## Q1: Encapsulation (`private` vs `readonly`)
 
@@ -23,3 +26,10 @@ Fatal error: Cannot override final method Product::getSku() in .../q2-inheritanc
 To support a gift voucher:
 - **Add:** A `GiftVoucher` class implementing `PaymentMethod` with its own `getName()` and `getFee(float $amount)` logic.
 - **Do not change:** `PaymentMethod`, `checkout()`, and the existing payment classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
+
+### Question 4: Abstraction
+`export()` is `final` because it locks in the template workflow (header, rows, footer) so subclasses can't skip or reorder the steps. `formatHeader()` and `formatRow()` are `abstract` because each format needs its own layout rules, so subclasses have to implement them.
+
+- **Interface (`Exportable`):** Defines the public contract (`export()` and `getFileExtension()`) that anything exportable must satisfy.
+- **Abstract class (`ReportExporter`):** Holds shared state (`$title`, `$date`), default footer logic, and the `final` export pipeline.
+- **Trait (`Timestampable`):** Reuses the `stamp()` helper across classes without forcing inheritance.
