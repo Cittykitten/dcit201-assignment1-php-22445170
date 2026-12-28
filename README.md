@@ -14,5 +14,12 @@ A student ID doesn't really need to be secret to read, it just shouldn't be chan
 `$name` is `protected` on `Product`, so child classes like `ElectronicItem`, `SmartPhone`, and `FoodItem` can use it. `$sku` is `private` on `Product`, so only `Product` can touch it directly; subclasses have to call `getSku()`.
 
 ### Trying to override `final public function getSku()` in `FoodItem`
-```text
+
 Fatal error: Cannot override final method Product::getSku() in .../q2-inheritance/FoodItem.php
+
+### Question 3: Polymorphism
+`checkout()` stays the same because it only depends on the `PaymentMethod` contract (`getName()` and `getFee($amount)`). At runtime, PHP dispatches those calls to whichever concrete object was passed in, so `MobileMoney`, `CardPayment`, `CashPayment`, and `BankTransfer` each return their own label and fee.
+
+To support a gift voucher:
+- **Add:** A `GiftVoucher` class implementing `PaymentMethod` with its own `getName()` and `getFee(float $amount)` logic.
+- **Do not change:** `PaymentMethod`, `checkout()`, and the existing payment classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
