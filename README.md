@@ -1,7 +1,7 @@
 # DCIT 201 Assignment - PHP OOP
-Name: Emmanuella Esinam Tegah
-Student ID: 22445170
-Question 4: Abstraction
+- **Name**: Emmanuella Esinam Tegah
+- **Student ID**: 22445170
+- **Question 4:** Abstraction
 
 ## Q1: Encapsulation (`private` vs `readonly`)
 
