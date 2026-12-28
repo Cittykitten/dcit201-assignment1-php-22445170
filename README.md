@@ -1,7 +1,17 @@
 # DCIT 201 Assignment - PHP OOP
 - **Name**: Emmanuella Esinam Tegah
 - **Student ID**: 22445170
-- **Question 4:** Abstraction
+- **Link to Repository:** https://github.com/Cittykitten/dcit201-assignment1-php-22445170.git
+
+## How to Run Each Question
+
+Run these commands from the root of the repository in your terminal (PHP 8.2+):
+
+- **Question 1 (Encapsulation):** `php q1-encapsulation/index.php`
+- **Question 2 (Inheritance):** `php q2-inheritance/index.php`
+- **Question 3 (Polymorphism):** `php q3-polymorphism/index.php`
+- **Question 4 (Abstraction):** `php q4-abstraction/index.php`
+
 
 ## Q1: Encapsulation (`private` vs `readonly`)
 
