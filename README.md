@@ -20,14 +20,14 @@ A student ID doesn't really need to be secret to read, it just shouldn't be chan
 
 Fatal error: Cannot override final method Product::getSku() in .../q2-inheritance/FoodItem.php
 
-### Question 3: Polymorphism
+## Question 3: Polymorphism
 `checkout()` stays the same because it only depends on the `PaymentMethod` contract (`getName()` and `getFee($amount)`). At runtime, PHP dispatches those calls to whichever concrete object was passed in, so `MobileMoney`, `CardPayment`, `CashPayment`, and `BankTransfer` each return their own label and fee.
 
 To support a gift voucher:
 - **Add:** A `GiftVoucher` class implementing `PaymentMethod` with its own `getName()` and `getFee(float $amount)` logic.
 - **Do not change:** `PaymentMethod`, `checkout()`, and the existing payment classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
 
-### Question 4: Abstraction
+## Question 4: Abstraction
 `export()` is `final` because it locks in the template workflow (header, rows, footer) so subclasses can't skip or reorder the steps. `formatHeader()` and `formatRow()` are `abstract` because each format needs its own layout rules, so subclasses have to implement them.
 
 - **Interface (`Exportable`):** Defines the public contract (`export()` and `getFileExtension()`) that anything exportable must satisfy.
